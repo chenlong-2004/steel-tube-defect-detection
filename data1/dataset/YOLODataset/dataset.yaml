@@ -1,0 +1,10 @@
+path: \\?\E:\Deep Learning\data1\dataset\YOLODataset
+train: images/train
+val: images/val
+test:
+
+names:
+    0: 缺陷
+    1: 未融合
+
+weights: [1.0, 3.0]
