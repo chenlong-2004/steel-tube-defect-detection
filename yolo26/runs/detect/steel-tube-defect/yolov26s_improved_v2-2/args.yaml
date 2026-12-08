@@ -1,7 +1,7 @@
 task: detect
 mode: train
 model: yolo26s.pt
-data: E:\Deep Learning\data1\dataset\YOLODataset\dataset.yaml
+data: ../data1/dataset/YOLODataset/dataset.yaml
 epochs: 300
 time: null
 patience: 40
@@ -107,4 +107,4 @@ auto_augment: randaugment
 erasing: 0.2
 cfg: null
 tracker: botsort.yaml
-save_dir: E:\Deep Learning\yolo26\runs\detect\steel-tube-defect\yolov26s_improved_v2-2
+save_dir: runs/detect/steel-tube-defect/yolov26s_improved_v2-2

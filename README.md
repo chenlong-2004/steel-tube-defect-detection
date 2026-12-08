@@ -24,7 +24,7 @@
 └── yolo26/
     ├── yolo26s.pt                # 预训练基础权重
     ├── tains.py                  # 基础训练脚本（SGD, 640, box=9.0）
-    ├── tains_improved.py         # 改进训练脚本（AdamW, 768, AMP, label_smoothing 等）
+    ├── tains_improved.py         # 改进训练脚本（AdamW, imgsz 768, label_smoothing 等）
     ├── detect.py                 # 推理脚本（图片/视频/摄像头）
     └── runs/detect/steel-tube-defect/
         ├── yolov26s_final_ultimate/   # 基础版训练结果
@@ -44,7 +44,7 @@
 pip install ultralytics
 cd yolo26
 python tains.py            # 基础版
-python tains_improved.py   # 改进版：AdamW + AMP + imgsz 768
+python tains_improved.py   # 改进版：AdamW + imgsz 768
 ```
 
 ## 推理
@@ -63,5 +63,6 @@ python detect.py --model runs/detect/steel-tube-defect/yolov26s_improved_v2-2/we
 
 ## 注意
 
-- `data1/dataset/YOLODataset/dataset.yaml` 中的 `path` 与两个训练脚本里的 `data=` 均为作者本机绝对路径（`E:\Deep Learning\...`），克隆后请改为本仓库内的相对路径，例如 `data1/dataset/YOLODataset/dataset.yaml`。
+- 数据集路径已全部去绝对化：`dataset.yaml` 不写 `path`（ultralytics 自动以该 yaml 所在目录为数据集根目录）；两个训练脚本通过脚本自身位置自动定位 `dataset.yaml`，克隆到任意机器/路径均可直接训练，无需再改路径。
+- `labels/train.cache` / `val.cache` 为训练自动生成的缓存（含本机绝对路径），已从仓库移除，首次训练时会自动重建。
 - 仓库已包含训练好的 `best.pt` / `last.pt`，可直接跳过训练做推理。

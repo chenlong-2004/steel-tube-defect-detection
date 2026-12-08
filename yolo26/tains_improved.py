@@ -4,8 +4,8 @@ YOLOv26s 改进训练脚本
 相对 tains.py 的改进点:
 
   1. Optimizer: SGD → AdamW (小数据集收敛更稳定)
-  2. AMP: 开启混合精度，训练速度翻倍，可上更大 batch
-  3. Batch: 6 → 12 (AMP 省显存)
+  2. AMP: 保持关闭 (amp=False)，与 tains.py 一致，数值更稳定
+  3. Batch: 保持 6（显存受限，未增大）
   4. imgsz: 640 → 768 (更高分辨率，小缺陷检测更好)
   5. box: 9.0 → 7.5 (恢复默认，避免压制分类)
   6. cls: 1.5 → 2.5 + class_weights (缓解类别不平衡)
@@ -16,19 +16,24 @@ YOLOv26s 改进训练脚本
   11. augment: 增强翻转/裁剪，补偿小数据集
 """
 
+from pathlib import Path
+
 from ultralytics import YOLO
+
+# 数据集配置文件：基于脚本位置自动定位（yolo26/ 的上级目录），跨机器可移植
+DATA_YAML = Path(__file__).resolve().parents[1] / "data1" / "dataset" / "YOLODataset" / "dataset.yaml"
 
 if __name__ == "__main__":
     model = YOLO("yolo26s.pt")
 
     model.train(
-        data=r"E:\Deep Learning\data1\dataset\YOLODataset\dataset.yaml",
+        data=DATA_YAML,
         epochs=300,
-        batch=6,                     # ← 6→12 (AMP省显存)
+        batch=6,                     # 保持 6（显存受限，未增大）
         imgsz=768,                    # ← 640→768 (小缺陷检测)
         patience=40,                  # 稍缩短早停
         device=0,
-        amp=False,                     # ← 开启混合精度
+        amp=False,                    # 保持关闭（与 tains.py 一致）
 
         # ===== 优化器 =====
         optimizer="AdamW",            # ← SGD→AdamW

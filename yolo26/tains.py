@@ -1,5 +1,10 @@
+from pathlib import Path
+
 from ultralytics import YOLO
 import torch
+
+# 数据集配置文件：基于脚本位置自动定位（yolo26/ 的上级目录），跨机器可移植
+DATA_YAML = Path(__file__).resolve().parents[1] / "data1" / "dataset" / "YOLODataset" / "dataset.yaml"
 
 # 加载模型
 model = YOLO("yolo26s.pt")
@@ -7,7 +12,7 @@ model = YOLO("yolo26s.pt")
 # 开始训练（最终微调版）
 if __name__ == "__main__":
     model.train(
-        data=r"E:\Deep Learning\data1\dataset\YOLODataset\dataset.yaml",
+        data=DATA_YAML,
         epochs=300,
         batch=6,
         imgsz=640,

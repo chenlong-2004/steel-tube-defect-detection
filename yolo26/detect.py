@@ -79,11 +79,17 @@ def find_best_model():
 
 
 def get_chinese_font(size=20):
-    """获取支持中文的字体（Windows 系统）"""
+    """获取支持中文的字体（跨平台候选，逐个探测存在性，均无则回退默认字体）"""
     font_paths = [
+        # Windows 系统字体（系统标准位置，仅作候选探测）
         "C:/Windows/Fonts/msyh.ttc",      # 微软雅黑
         "C:/Windows/Fonts/simhei.ttf",    # 黑体
         "C:/Windows/Fonts/simsun.ttc",    # 宋体
+        # Linux / macOS 常见中文字体
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+        "/System/Library/Fonts/PingFang.ttc",
+        "/System/Library/Fonts/STHeiti Medium.ttc",
     ]
     for path in font_paths:
         if os.path.exists(path):
